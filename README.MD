@@ -80,6 +80,12 @@ In the real world, a virtual platform like this would be used to to do architect
 You will need to set up your environment first: 
 1- While this prototype is not OS-dependent, I highly recommend running it in a Linux machine or WSL at the very least
 2- Install the RISC-V toolchain gcc-riscv64-unknown-elf
-3- Install SystemC
+3- Install SystemC, CMake
+4- compile using
+
+g++ -std=c++17 sc_main.cpp core/iss.cpp \
+  -I. -I$HOME/systemc-install/include \
+  -L$HOME/systemc-install/lib -lsystemc \
+  -Wl,-rpath,$HOME/systemc-install/lib -o soc_test
 
 
