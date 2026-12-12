@@ -11,7 +11,7 @@ RISCV_OBJCOPY := $(RISCV_PREFIX)objcopy
 SIM_SOURCES := src_rv32i/main_vp/sc_main.cpp src_rv32i/core/iss.cpp
 SIM_HEADERS := $(wildcard src_rv32i/bus/*.h src_rv32i/core/*.h \
 	src_rv32i/memory/*.h src_rv32i/uart/*.h src_rv32i/utils/*.h)
-FIRMWARE_SOURCES := fw/fw_rv32i/crt0.S dummy_main.c
+FIRMWARE_SOURCES := fw/fw_rv32i/crt0.S regressions/dummy_main.c
 LINKER_SCRIPT := fw/fw_rv32i/linker.ld
 
 .PHONY: all simulator firmware run clean
@@ -43,4 +43,3 @@ run: all
 
 clean:
 	rm -rf $(BUILD_DIR)
-	rm -f fw/hello.bin

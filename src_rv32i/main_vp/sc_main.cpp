@@ -28,7 +28,7 @@ if (prog.empty()) {
 std::cerr << "Loaded " << prog.size() << " bytes\n";
 memory.load(0, prog.data(), prog.size());   
 
-sc_start(10000, SC_NS);  
+sc_start(10000000, SC_NS);  
 return 0;
 
 }
