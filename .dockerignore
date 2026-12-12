@@ -1,0 +1,8 @@
+.git
+.vscode
+docs
+*.o
+*.elf
+*.bin
+soc_test
+build/

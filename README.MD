@@ -77,15 +77,27 @@ In the real world, a virtual platform like this would be used to to do architect
 
 
 ## How to run:
+I recommend using vscode/ your favorite ai harness/IDE. 
+#### For those who actually want to do things manually:
+
 You will need to set up your environment first: 
 1- While this prototype is not OS-dependent, I highly recommend running it in a Linux machine or WSL at the very least
 2- Install the RISC-V toolchain gcc-riscv64-unknown-elf
 3- Install SystemC, CMake
-4- compile using
+4- Compile using the makefile provided in the root of the project
 
-g++ -std=c++17 sc_main.cpp core/iss.cpp \
-  -I. -I$HOME/systemc-install/include \
-  -L$HOME/systemc-install/lib -lsystemc \
-  -Wl,-rpath,$HOME/systemc-install/lib -o soc_test
+#### If you'd rather just get the project up and running, you do not need to actually intall all of this, let my dockerfile do the work for you! 
+
+1- Run the dockerfile in the root, then run the makefile.
+    - In windows:
+    `ps
+        docker build -t soc-vp .
+        docker run --rm -it -v "$($PWD.Path):/workspace" -w /workspace soc-vp
+        make Makefile
+    `
+2- Install the RISC-V extension if your IDE/ai harness, has it. If it doesn't, the docker container already comes with the needed toolchain pre-built. I find working with the extension a bit more convinient and faster though. 
+3- run the makefile and compile your firmware file
+4- you are ready to go
+
 
 

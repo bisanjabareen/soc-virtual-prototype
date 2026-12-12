@@ -17,18 +17,18 @@ cpu.socket.bind(bus.target_socket);
 bus.initiator_socket_mem.bind(memory.socket);
 bus.initiator_socket_uart.bind(uart.socket);
 
- std::ifstream f("fw/hello.bin", std::ios::binary);  
+ std::ifstream f("build/hello.bin", std::ios::binary);
 std::vector<uint8_t> prog((std::istreambuf_iterator<char>(f)),
                            std::istreambuf_iterator<char>());
 
 if (prog.empty()) {
-    std::cerr << "ERROR: hello.bin not found or empty\n";
+    std::cerr << "ERROR: build/hello.bin not found or empty\n";
     return 1;
 }
 std::cerr << "Loaded " << prog.size() << " bytes\n";
 memory.load(0, prog.data(), prog.size());   
 
-sc_start(200, SC_NS);  
+sc_start(10000, SC_NS);  
 return 0;
 
 }
